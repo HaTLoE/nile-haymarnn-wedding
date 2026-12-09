@@ -2,256 +2,648 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nile & Haymarnn Cho Oo · Wedding</title>
-<meta name="description" content="Wedding invitation of Nile & Haymarnn Cho Oo · 24 December 2026">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nile & Haymann Cho Oo · Wedding</title>
+<meta name="claude:search" content="A wedding reception e-invitation that opens from an invitation card. It has a 3D photo carousel, a countdown, a December calendar with the date marked, venue details with a map, an English and Myanmar language switch and background music. Soft blue ribbons and corner flourishes on white silk.">
+<meta name="description" content="Wedding reception of Nile & Haymann Cho Oo · 24 December 2026 · Mahapatra Cruise, Bangkok">
+<meta name="theme-color" content="#b3d2e3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Great+Vibes&family=Noto+Serif+Myanmar:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Noto+Serif+Myanmar:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Last Christmas (personal use): put the font file in assets/fonts/
+     named LastChristmas.otf or LastChristmas.ttf. Until then, Great Vibes is used. */
+  @font-face{
+    font-family:'Last Christmas';
+    src:url('assets/fonts/LastChristmas.woff2') format('woff2'),
+        url('assets/fonts/LastChristmas.otf') format('opentype'),
+        url('assets/fonts/LastChristmas.ttf') format('truetype');
+    font-display:swap;
+  }
   :root{
     --blue:#b3d2e3;
-    --blue-soft:#d6e7f0;
-    --blue-pale:#eef5f9;
+    --blue-deep:#8fb7cf;
+    --blue-pale:#e8f2f8;
     --ink:#414042;
-    --ink-soft:#6b6a6d;
-    --line:rgba(65,64,66,.18);
-    --script:'Great Vibes',cursive;
-    --serif:'Playfair Display',Georgia,serif;
-    --sans:'Albert Sans',system-ui,sans-serif;
+    --ink-soft:#6e6d70;
+    --line:rgba(65,64,66,.22);
+    --names:'Last Christmas','Great Vibes',cursive;
+    --head:'DM Serif Display',Georgia,serif;
+    --body:'Poppins',system-ui,sans-serif;
     --mm:'Noto Serif Myanmar',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--blue);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
-  body.mm{font-family:var(--mm)}
-  body.mm .serif, body.mm h2{font-family:var(--mm);font-weight:500;letter-spacing:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--body);color:var(--ink);background:#f7f7f6;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.locked{overflow:hidden;height:100svh}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit}
 
-  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  /* Silk background, fixed behind everything */
+  .silk{position:fixed;inset:0;z-index:-2;background:#fbfbfa url('assets/silk.jpg') center/cover no-repeat}
+  .silk::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
 
-  /* Language switch */
-  .lang{position:fixed;top:14px;right:14px;z-index:10;display:flex;background:rgba(238,245,249,.85);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:3px}
-  .lang button{border:0;background:none;font:500 13px var(--sans);color:var(--ink);padding:6px 12px;border-radius:999px;cursor:pointer}
-  .lang button.mm-btn{font-family:var(--mm)}
-  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--blue-pale)}
+  /* Myanmar mode */
+  body.mm .t-head, body.mm .t-body, body.mm .t-names{font-family:var(--mm)!important;letter-spacing:0!important;text-transform:none!important}
+  body.mm .t-names{font-weight:500;line-height:1.8}
+  body.mm{line-height:1.9}
+  body.mm .t-head{line-height:1.75}
+  body.mm .arrive{margin-bottom:10px}
+  body.mm .time{line-height:1.7}
+  body.mm .sub{margin-top:12px}
+  body.mm .title{line-height:1.7}
+  body.mm .dateRow .side{line-height:1.8}
 
-  /* Hero */
-  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 16px 60px;position:relative}
-  .hero .eyebrow{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft)}
-  body.mm .hero .eyebrow{letter-spacing:.05em;text-transform:none;font-size:15px}
-  .names{font-family:var(--script);font-weight:400;font-size:clamp(52px,14vw,92px);line-height:1.05;margin:22px 0 8px}
-  .names{color:#fff}
-  body.mm .hero .names{font-family:var(--mm);font-weight:500;font-size:clamp(34px,10vw,60px);line-height:1.7}
-  body.mm .hero .names .amp{font-size:.5em;margin:10px 0}
-  .names > span{display:block;white-space:nowrap}
-  .names{font-size:clamp(44px,12.5vw,88px)}
-  .names .amp{display:block;font-size:.55em;margin:4px 0}
-  .divider{display:flex;align-items:center;gap:12px;color:var(--ink-soft);margin:18px 0}
-  .divider::before,.divider::after{content:"";width:56px;height:1px;background:var(--line)}
-  .hero .date{font-family:var(--serif);font-size:20px;letter-spacing:.06em}
-  .hero .invite{max-width:380px;margin-top:18px;color:var(--ink-soft);font-size:16px}
-  .scroll{position:absolute;bottom:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none}
-  body.mm .scroll{letter-spacing:0;text-transform:none}
+  /* ---------- Language switch ---------- */
+  .lang{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:60;display:flex;padding:3px;border-radius:999px;
+    background:rgba(255,255,255,.85);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .lang button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer}
+  .lang button.mmb{font-family:var(--mm)}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 
-  /* Sections */
-  section.card{background:var(--blue-pale);border-radius:20px;padding:36px 24px;margin:0 0 20px;text-align:center}
-  h2{font-family:var(--serif);font-weight:500;font-size:26px;margin-bottom:20px}
+  /* ---------- Cover ---------- */
+  #cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+    background:var(--blue);
+    transition:opacity 1s ease .5s,visibility 0s linear 1.5s;overflow:hidden}
+  #cover.gone{opacity:0;visibility:hidden}
 
-  /* Countdown */
-  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .count div{background:#fff;border-radius:12px;padding:14px 4px}
-  .count b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1}
-  .count span{font-size:12px;color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase}
-  body.mm .count span{text-transform:none;letter-spacing:0}
-  body.mm .count div{padding:18px 4px}
-  body.mm .count b{font-size:36px;line-height:1.5}
-  body.mm .count span{display:block;font-size:15px;line-height:1.8;margin-top:10px}
-  .count-done{font-family:var(--script);font-size:40px}
+  .card{position:relative;width:min(380px,100%);background:#fff url('assets/silk.jpg') center/cover;border-radius:10px;
+    padding:56px 28px 44px;text-align:center;
+    transition:transform 1.1s cubic-bezier(.6,0,.3,1),opacity .9s ease}
+  #cover.style-card.opening .card{transform:translateY(-14vh) scale(.92);opacity:0}
+  .card .corner{position:absolute;width:74px;pointer-events:none}
+  /* which cover shows */
+  #cover.style-card .envwrap, #cover.style-envelope .card{display:none}
+  /* envelope option: open envelope with a photo, light-blue wax seal */
+  .envwrap{text-align:center;width:min(360px,100%)}
+  .e-names{font-family:var(--names);font-size:42px;line-height:1.1;margin-bottom:6px}
+  .env{--w:min(330px,84vw);position:relative;width:var(--w);height:calc(var(--w) * 1.18);margin:0 auto 22px;cursor:pointer}
+  .env-back{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:6px;background:#9fc3d8}
+  .env-flap{position:absolute;left:0;right:0;bottom:62%;height:24%;background:#a9cadd;clip-path:polygon(0 100%,50% 0,100% 100%);margin-bottom:-1px}
+  .env-flap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(255,255,255,.35),transparent 70%)}
+  .photo{position:absolute;left:16%;width:68%;top:5%;z-index:2;background:#fff;padding:9px 9px 30px;border-radius:3px;
+    transform:rotate(6deg);transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+  .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+  .env-front{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:3;border-radius:6px;overflow:hidden;
+    background:#f7fafc url('assets/silk.jpg') center/cover;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+  .env-front svg{position:absolute;inset:0;width:100%;height:100%}
+  .env-ribbon{position:absolute;left:-6%;top:18%;width:56%;z-index:4;transform:rotate(-28deg);pointer-events:none}
+  .wax{position:absolute;left:50%;top:calc(38% + 62% * .52);width:84px;height:auto;margin:-42px 0 0 -42px;z-index:5;transition:opacity .4s,transform .4s;pointer-events:none}
+  #cover.opening .wax{opacity:0;transform:scale(.7)}
+  #cover.rise .photo{transform:translateY(-22%) rotate(0deg) scale(1.06)}
+  #cover.style-envelope.opening .envwrap > :not(.env){opacity:0;transition:opacity .4s}
+  body.mm .e-names{font-family:var(--mm);font-size:22px;line-height:1.9}
+  .card .seal{width:68px;height:68px;border-radius:50%;margin:0 auto 20px;background:var(--ink);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 22px -6px rgba(65,64,66,.55)}
+  .card .seal svg{width:28px;height:28px;fill:#fff}
+  .card .c-names{font-family:var(--names);font-size:44px;line-height:1.15}
+  .card .c-amp{font-family:var(--names);font-size:26px;color:var(--ink-soft);display:block;margin:2px 0}
+  .card .ribbon{width:200px;margin:16px auto 12px;opacity:.95}
+  .card .c-date{font-family:var(--head);font-size:21px}
+  .card .c-invite{font-size:15px;color:var(--ink-soft);margin-top:10px}
+  .open-btn{margin-top:26px;border:0;border-radius:999px;background:var(--ink);color:#fff;padding:13px 40px;font-family:var(--head);font-size:19px;cursor:pointer;
+    transition:transform .2s}
+  .open-btn:active{transform:scale(.96)}
+  body.mm .open-btn{font-family:var(--mm);font-size:16px}
 
-  /* Details */
-  .details{display:grid;gap:16px}
-  .detail{border-top:1px solid var(--line);padding-top:16px}
-  .detail:first-child{border-top:0;padding-top:0}
-  .detail .label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
-  body.mm .detail .label{letter-spacing:0;text-transform:none;font-size:14px}
-  .detail .value{font-family:var(--serif);font-size:19px;margin-top:2px}
-  body.mm .detail .value{font-family:var(--mm)}
-  .btn{display:inline-block;margin-top:22px;background:var(--ink);color:var(--blue-pale);text-decoration:none;font-weight:500;font-size:15px;padding:12px 26px;border-radius:999px}
-
-  /* Photo placeholder */
-  .photo{aspect-ratio:4/5;border-radius:14px;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);background:var(--blue-soft);font-size:15px}
-  .photo img{width:100%;height:100%;object-fit:cover;border-radius:14px}
-
-  /* RSVP placeholder */
-  .rsvp p{color:var(--ink-soft)}
-  .rsvp .btn{opacity:.55;pointer-events:none}
-
-  footer{text-align:center;padding:40px 16px 56px}
-  footer .names{font-size:44px;margin:0 0 6px}
-  footer p{color:var(--ink-soft);font-size:15px}
-
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+  /* ---------- Shared section bits ---------- */
+  main{position:relative}
+  section{padding:80px 16px;text-align:center;position:relative}
+  .wrap{max-width:560px;margin:0 auto}
+  .title{font-family:var(--head);font-size:30px;letter-spacing:.16em;text-transform:uppercase;line-height:1.25}
+  .sub{font-family:var(--head);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+  .ribbon-div{width:min(300px,78%);margin:0 auto}
+  .muted{color:var(--ink-soft)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+  .hero .frame-corners{position:absolute;inset:18px;pointer-events:none}
+  .corner{position:absolute;width:82px}
+  .tl{top:0;left:0}
+  .tr{top:0;right:0;transform:scaleX(-1)}
+  .bl{bottom:0;left:0;transform:scaleY(-1)}
+  .br{bottom:0;right:0;transform:scale(-1,-1)}
+  .hero .kicker{font-family:var(--head);font-size:26px;letter-spacing:.24em}
+  .hero .announce{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin-top:22px;color:var(--ink)}
+  .hero .names{font-weight:400;font-family:var(--names);font-size:clamp(58px,17vw,96px);line-height:1.05;margin-top:34px}
+  .hero .amp{display:block;font-family:var(--names);font-size:.45em;color:var(--ink-soft);margin:14px 0}
+  body.mm .hero .names{font-size:clamp(38px,11vw,62px)}
+  body.mm .hero .amp{font-size:.55em}
+  .hero .ribbon-div{margin-top:40px}
+  .hero .h-date{font-family:var(--head);font-size:19px;letter-spacing:.12em;margin-top:18px}
+
+  /* ---------- Gallery (3D carousel) ---------- */
+  #gallery{overflow:hidden}
+  .stage{--cw:min(58vw,420px);position:relative;height:calc(var(--cw) * 1.3);margin:34px -16px 0;
+    touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .ring{position:absolute;inset:0;perspective:1000px}
+  .slide{position:absolute;top:0;left:50%;width:var(--cw);height:100%;margin-left:calc(var(--cw) / -2);border:0;padding:0;background:#ddd;border-radius:16px;overflow:hidden;cursor:pointer;
+    box-shadow:0 22px 40px -18px rgba(65,64,66,.5);
+    transition:transform .7s cubic-bezier(.25,.8,.25,1),opacity .7s,filter .7s;will-change:transform}
+  .slide img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .stage.dragging .slide{transition:none}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:40;width:40px;height:40px;border-radius:50%;border:2px solid #fff;
+    background:var(--ink);box-shadow:0 6px 16px rgba(65,64,66,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .nav svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.6}
+  .nav.prev{left:calc(50% - var(--cw) / 2 - 20px)}.nav.next{right:calc(50% - var(--cw) / 2 - 20px)}
+  .counter{font-family:var(--head);font-size:18px;letter-spacing:.12em;color:var(--ink-soft);margin-top:22px}
+
+  /* Lightbox */
+  .lb{position:fixed;inset:0;z-index:70;background:rgba(30,30,32,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .lb.on{opacity:1;pointer-events:auto}
+  .lb img{max-width:94vw;max-height:84svh;object-fit:contain;border-radius:6px}
+  .lb button{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
+  .lb .x{top:calc(16px + env(safe-area-inset-top));right:16px}
+  .lb .lp{left:10px;top:50%;transform:translateY(-50%)}
+  .lb .ln{right:10px;top:50%;transform:translateY(-50%)}
+  .lb .cnt{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#ddd;font-size:14px}
+
+  /* ---------- Details ---------- */
+  .arrive{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:26px}
+  .time{font-family:var(--head);font-size:44px;line-height:1.2}
+  .depart{display:inline-block;margin-top:16px;padding:10px 20px;border:1.5px solid var(--blue-deep);border-radius:12px;background:rgba(255,255,255,.6);font-size:14.5px;line-height:1.6}
+  .depart b{font-weight:600}
+  body.mm .arrive{font-size:14px}
+  body.mm .depart{font-family:var(--mm);font-size:13px;line-height:1.9;padding:10px 14px}
+  .dateRow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+  .dateRow .side{font-family:var(--head);font-size:17px;letter-spacing:.06em;text-transform:uppercase;min-width:96px}
+  .dateRow .side:first-child{text-align:right}.dateRow .side:last-child{text-align:left}
+  .dateRow .big{font-family:var(--head);font-size:52px;line-height:1;padding:0 18px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+  .year{font-family:var(--head);font-size:30px;margin-top:22px}
+  .cd-title{font-family:var(--head);font-size:20px;letter-spacing:.2em;margin-top:40px}
+  .cd{font-family:var(--head);font-size:20px;margin-top:8px}
+  body.mm .cd{font-family:var(--mm);font-size:17px}
+  body.mm .time{font-size:32px}
+  body.mm .dateRow .big{font-size:44px}
+
+  .cal{position:relative;max-width:380px;margin:44px auto 0;padding:34px 22px 30px}
+  .cal .corner{width:70px}
+  .cal::before{content:"";position:absolute;inset:16px;border:1.5px solid var(--blue-deep);border-radius:4px;pointer-events:none}
+  .cal h3{font-family:var(--body);font-weight:600;font-size:17px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  body.mm .cal h3{font-family:var(--mm)}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:10px;margin-top:10px;font-size:15px}
+  .grid .wd{font-size:12px;color:var(--ink-soft);padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+  .grid .d{height:34px;display:flex;align-items:center;justify-content:center;position:relative}
+  .grid .d.heart{color:#fff;font-weight:600}
+  .grid .d.heart svg{position:absolute;width:40px;height:40px;fill:var(--ink);z-index:-1}
+  .grid .d.heart{z-index:0}
+  .link-btn{display:inline-block;margin-top:24px;font-family:var(--head);font-size:18px;letter-spacing:.06em;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:2px;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer}
+  body.mm .link-btn{font-family:var(--mm);font-size:16px}
+
+  /* ---------- Venue ---------- */
+  .venue-name{font-family:var(--head);font-size:22px;margin-top:14px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .map{margin-top:28px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--blue-pale);box-shadow:0 16px 34px -18px rgba(65,64,66,.5)}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+  .map-card{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px;text-decoration:none;color:var(--ink);
+    background:linear-gradient(135deg,#eef5f9,#d6e7f0)}
+  .map-card svg{width:46px;height:46px;fill:var(--ink);stroke:#fff;stroke-width:1.2}
+  .map-card b{font-family:var(--head);font-weight:400;font-size:20px;margin-top:6px}
+  .map-card span{font-size:13px;color:var(--ink-soft)}
+  .map-card em{font-style:normal;font-size:13px;margin-top:8px;border-bottom:1px solid var(--ink)}
+  .dir{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--head);font-size:19px;color:var(--ink);text-decoration:none}
+  .dir svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2}
+  body.mm .dir{font-family:var(--mm);font-size:16px}
+  .gps{display:inline-block;margin-top:14px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;padding:11px 26px;font-size:15px;font-weight:500}
+  body.mm .gps{font-family:var(--mm)}
+
+  /* ---------- Footer ---------- */
+  footer{padding:60px 16px 110px;text-align:center}
+  footer .thanks:empty{display:none}
+  footer .thanks{font-family:var(--head);font-size:21px;margin-top:28px}
+  footer .mini{font-family:var(--names);font-size:40px;margin-top:22px}
+  body.mm footer .thanks{font-family:var(--mm);font-size:17px}
+
+  /* ---------- Music button ---------- */
+  .music{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:55;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.6);
+    background:var(--ink);box-shadow:0 10px 24px -6px rgba(65,64,66,.6);display:none;align-items:center;justify-content:center;gap:3px;cursor:pointer}
+  .music.show{display:flex}
+  .music i{width:4px;border-radius:2px;background:#fff;height:8px}
+  .music.playing i{animation:eq 1s ease-in-out infinite}
+  .music.playing i:nth-child(2){animation-delay:-.3s}
+  .music.playing i:nth-child(3){animation-delay:-.6s}
+  .music.playing i:nth-child(4){animation-delay:-.15s}
+  .music i:nth-child(1){height:10px}.music i:nth-child(2){height:16px}.music i:nth-child(3){height:12px}.music i:nth-child(4){height:18px}
+  @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .music.playing i{animation:none}
+  }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="silk" aria-hidden="true"></div>
 
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-lang="en" aria-pressed="true">EN</button>
-  <button type="button" data-lang="mm" class="mm-btn" aria-pressed="false">မြန်မာ</button>
+  <button type="button" data-lang="mm" class="mmb" aria-pressed="false">မြန်မာ</button>
 </div>
 
-<header class="hero">
-  <p class="eyebrow" data-i18n="eyebrow">We're getting married</p>
-  <h1 class="names">
-    <span data-i18n="groom">Nile</span>
-    <span class="amp" data-i18n="amp">&amp;</span>
-    <span data-i18n="bride">Haymarnn Cho Oo</span>
-  </h1>
-  <div class="divider">✦</div>
-  <p class="date serif" data-i18n="dateLong">Thursday, 24 December 2026</p>
-  <p class="invite" data-i18n="invite">Together with our families, we joyfully invite you to celebrate our wedding</p>
-  <a class="scroll" href="#countdown" data-i18n="scroll">Scroll ↓</a>
-</header>
+<!-- ===== Cover ===== -->
+<div id="cover">
+  <div class="card">
+    <img class="corner tl" src="assets/border.png" alt="">
+    <img class="corner tr" src="assets/border.png" alt="">
+    <img class="corner bl" src="assets/border.png" alt="">
+    <img class="corner br" src="assets/border.png" alt="">
+    <div class="c-names t-names">
+      <span data-t="groom">Nile</span>
+      <span class="c-amp" data-t="amp">&amp;</span>
+      <span data-t="brideShort">Haymann</span>
+    </div>
+    <img class="ribbon" src="assets/ribbon.png" alt="">
+    <div class="c-date t-head" data-t="coverDate">December 24, 2026</div>
+    <div class="c-invite t-body" data-t="cordially">Cordially Invites</div>
+    <button type="button" class="open-btn" data-open data-t="open">Open</button>
+  </div>
 
-<main class="wrap">
+  <!-- Option 2: envelope -->
+  <div class="envwrap">
+    <div class="e-names t-names"><span data-t="groom">Nile</span> <span data-t="amp">&amp;</span> <span data-t="brideShort">Haymann</span></div>
+    <div class="env" data-open role="button" tabindex="0" aria-label="Open invitation">
+      <div class="env-flap"></div>
+      <div class="env-back"></div>
+      <div class="photo"><img src="photos/04.jpg" alt=""></div>
+      <div class="env-front">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 100 L50 52 L100 100" fill="rgba(179,210,227,.18)" stroke="rgba(143,183,207,.55)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+          <path d="M0 0 L50 52 L100 0" fill="none" stroke="rgba(143,183,207,.55)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <img class="wax" src="assets/seal.png" alt="">
+    </div>
+    <div class="c-date t-head" data-t="coverDate">December 24, 2026</div>
+    <div class="c-invite t-body" data-t="cordially">Cordially Invites</div>
+    <button type="button" class="open-btn" data-open data-t="open">Open</button>
+  </div>
+</div>
 
-  <section class="card reveal" id="countdown">
-    <h2 data-i18n="countTitle">Counting down</h2>
-    <div class="count" id="count">
-      <div><b id="d">0</b><span data-i18n="days">Days</span></div>
-      <div><b id="h">0</b><span data-i18n="hours">Hours</span></div>
-      <div><b id="m">0</b><span data-i18n="mins">Minutes</span></div>
-      <div><b id="s">0</b><span data-i18n="secs">Seconds</span></div>
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="frame-corners" aria-hidden="true">
+      <img class="corner tl" src="assets/border.png" alt="">
+      <img class="corner tr" src="assets/border.png" alt="">
+      <img class="corner bl" src="assets/border.png" alt="">
+      <img class="corner br" src="assets/border.png" alt="">
+    </div>
+    <div class="wrap reveal">
+      <div class="kicker t-head" data-t="kicker">WEDDING</div>
+      <div class="announce t-body" data-t="announce">We joyfully announce<br>our wedding</div>
+      <h1 class="names t-names">
+        <span data-t="groom">Nile</span>
+        <span class="amp" data-t="amp">&amp;</span>
+        <span data-t="bride">Haymann<br>Cho Oo</span>
+      </h1>
+      <img class="ribbon-div" src="assets/ribbon.png" alt="">
+      <div class="h-date t-head" data-t="heroDate">24 · 12 · 2026</div>
     </div>
   </section>
 
-  <section class="card reveal" id="details">
-    <h2 data-i18n="detailsTitle">Wedding Details</h2>
-    <div class="details">
-      <div class="detail">
-        <div class="label" data-i18n="dateLabel">Date</div>
-        <div class="value" data-i18n="dateLong">Thursday, 24 December 2026</div>
+  <!-- ===== Gallery ===== -->
+  <section id="gallery">
+    <div class="wrap">
+      <h2 class="title t-head reveal" data-t="galleryTitle">Photo Gallery</h2>
+      <div class="stage reveal" id="stage">
+        <button type="button" class="nav prev" id="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="nav next" id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="ring" id="ring"></div>
       </div>
-      <div class="detail">
-        <div class="label" data-i18n="timeLabel">Time</div>
-        <div class="value" data-i18n="time">To be confirmed</div>
-      </div>
-      <div class="detail">
-        <div class="label" data-i18n="venueLabel">Venue</div>
-        <div class="value" data-i18n="venue">To be confirmed</div>
-      </div>
-    </div>
-    <a class="btn" id="mapBtn" href="#" target="_blank" rel="noopener" data-i18n="mapBtn">View on Map</a>
-  </section>
-
-  <section class="card reveal" id="photo">
-    <h2 data-i18n="photoTitle">Our Moments</h2>
-    <div class="photo">
-      <!-- Replace this line with: <img src="photo.jpg" alt="Nile & Haymarnn"> -->
-      <span data-i18n="photoSoon">Photo coming soon</span>
+      <div class="counter" id="counter"></div>
     </div>
   </section>
 
-  <section class="card rsvp reveal" id="rsvp">
-    <h2 data-i18n="rsvpTitle">RSVP</h2>
-    <p data-i18n="rsvpText">Please let us know if you can join us. RSVP form coming soon.</p>
-    <a class="btn" href="#" data-i18n="rsvpBtn">RSVP</a>
+  <!-- ===== Details ===== -->
+  <section id="details">
+    <div class="wrap">
+      <img class="ribbon-div reveal" src="assets/ribbon.png" alt="" style="margin-bottom:34px">
+      <h2 class="title t-head reveal" data-t="detailsTitle">Wedding Details</h2>
+      <div class="sub t-head reveal" data-t="takePlace">The reception will take place at:</div>
+      <div class="arrive t-body reveal" data-t="arriveLabel">Guest boarding</div>
+      <div class="time t-head reveal" data-t="time">5:30 PM</div>
+      <div class="depart t-body reveal" data-t="departNote">The cruise departs at <b>6:00 PM</b> sharp.<br>Please arrive on time.</div>
+      <div class="dateRow reveal">
+        <div class="side t-head" data-t="weekday">Thursday</div>
+        <div class="big" id="bigDay">24</div>
+        <div class="side t-head" data-t="month">December</div>
+      </div>
+      <div class="year reveal" id="year">2026</div>
+
+      <div class="cd-title t-head reveal" data-t="countdown">COUNTDOWN</div>
+      <div class="cd reveal" id="cd"></div>
+
+      <div class="cal reveal">
+        <img class="corner tl" src="assets/border.png" alt="">
+        <img class="corner tr" src="assets/border.png" alt="">
+        <img class="corner bl" src="assets/border.png" alt="">
+        <img class="corner br" src="assets/border.png" alt="">
+        <h3 data-t="calMonth">December 2026</h3>
+        <div class="grid" id="grid"></div>
+      </div>
+      <button type="button" class="link-btn reveal" id="addCal" data-t="addCal">Add to Calendar</button>
+    </div>
   </section>
 
+  <!-- ===== Venue ===== -->
+  <section id="venue">
+    <div class="wrap">
+      <img class="ribbon-div reveal" src="assets/ribbon.png" alt="" style="margin-bottom:34px">
+      <h2 class="title t-head reveal" data-t="venueTitle">Wedding Venue</h2>
+      <div class="venue-name reveal" data-t="venueName">Mahapatra Cruise</div>
+      <div class="map reveal">
+        <a class="map-card" id="mapCard" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <b>Mahapatra Cruise</b>
+          <span>Charoen Nakhon Rd, Khlong San, Bangkok 10600</span>
+          <em data-t="tapMap">Tap to open the map</em>
+        </a>
+      </div>
+      <a class="dir reveal" id="dirLink" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+        <span data-t="directions">Get directions</span>
+      </a>
+      <div><a class="gps reveal" id="gpsLink" target="_blank" rel="noopener"><span data-t="openMaps">Open in Google Maps</span></a></div>
+    </div>
+  </section>
+
+  <footer>
+    <img class="ribbon-div reveal" src="assets/ribbon.png" alt="">
+    <p class="thanks reveal" data-t="thanks">Your presence would be the greatest gift we could receive!</p>
+    <div class="mini reveal">N &amp; H</div>
+  </footer>
 </main>
 
-<footer>
-  <div class="names">N &amp; H</div>
-  <p data-i18n="thanks">We can't wait to celebrate with you</p>
-</footer>
+<!-- Lightbox -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
+  <img id="lbImg" alt="">
+  <button type="button" class="x" id="lbX" aria-label="Close">×</button>
+  <button type="button" class="lp" id="lbP" aria-label="Previous">‹</button>
+  <button type="button" class="ln" id="lbN" aria-label="Next">›</button>
+  <div class="cnt" id="lbC"></div>
+</div>
+
+<!-- Music -->
+<div id="yt" aria-hidden="true" style="position:fixed;left:-20px;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;overflow:hidden"></div>
+<button type="button" class="music" id="musicBtn" aria-label="Play or pause music"><i></i><i></i><i></i><i></i></button>
 
 <script>
-  /* ===== EDIT HERE ===== */
-  const WEDDING_DATE = "2026-12-24T10:00:00+06:30"; // time TBC (Myanmar time)
-  const MAP_LINK = "";                               // paste Google Maps link
+/* ===================== EDIT HERE ===================== */
+const EVENT_START = "2026-12-24T17:30:00+07:00";   // Bangkok time
+const EVENT_END   = "2026-12-24T22:00:00+07:00";
+const VENUE_QUERY = "Mahapatra Cruise, Charoen Nakhon Rd, Khlong San, Bangkok 10600";
+const VENUE_GPS   = "13.7109328,100.4984557";                         // Mahapatra Cruise
+const MAPS_LINK   = "https://maps.app.goo.gl/MsKBdBnu6NXJMxH48";
+const COVER_STYLE = "envelope";                                          // "card" or "envelope"
+const MUSIC = { mp3:"assets/music/song.mp3", mp3Start:0, youtube:"4Wxi4sVCeo0", start:87 };   // uses the MP3 if it is uploaded, otherwise YouTube from 1:27
+const PHOTOS = ["photos/01.jpg","photos/02.jpg","photos/03.jpg","photos/04.jpg","photos/05.jpg","photos/06.jpg","photos/07.jpg"];
 
+const TEXT = {
+  en:{
+    groom:"Nile", amp:"&", bride:"Haymann<br>Cho Oo", brideShort:"Haymann",
+    coverDate:"December 24, 2026", cordially:"Cordially Invites", open:"Open",
+    kicker:"WEDDING", announce:"We joyfully announce<br>our wedding", heroDate:"24 · 12 · 2026",
+    galleryTitle:"Photo Gallery",
+    detailsTitle:"Wedding Details", takePlace:"The reception will take place at:",
+    arriveLabel:"Guest boarding", time:"5:30 PM", departNote:"The cruise departs at <b>6:00 PM</b> sharp.<br>Please arrive on time.", weekday:"Thursday", month:"December",
+    countdown:"COUNTDOWN", calMonth:"December 2026", addCal:"Add to Calendar",
+    venueTitle:"Wedding Venue", venueName:"Mahapatra Cruise", directions:"Get directions", openMaps:"Open in Google Maps", tapMap:"Tap to open the map",
+    thanks:"Your presence would be the greatest gift we could receive!",
+    cdFmt:(d,h,m,s)=>`${d} days ${h} hours ${m} min ${s} sec`, cdDone:"Today is the day!",
+    weekdays:["Mo","Tu","We","Th","Fr","Sa","Su"]
+  },
+  mm:{
+    groom:"နိုင်း", amp:"နှင့်", bride:"ဟေမာန်<br>ချိုဦး", brideShort:"ဟေမာန်ချိုဦး",
+    coverDate:"၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၄ ရက်", cordially:"လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်", open:"ဖွင့်ရန်",
+    kicker:"မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ", announce:"မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်<br>လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်", heroDate:"၂၄ · ၁၂ · ၂၀၂၆",
+    galleryTitle:"ဓာတ်ပုံများ",
+    detailsTitle:"မင်္ဂလာပွဲ အသေးစိတ်", takePlace:"မင်္ဂလာဧည့်ခံပွဲ ကျင်းပမည့်အချိန်",
+    arriveLabel:"ဧည့်သည်များ သင်္ဘောပေါ် တက်ရောက်ချိန်", time:"ညနေ ၅:၃၀ နာရီ", departNote:"သင်္ဘောသည် <b>ညနေ ၆:၀၀ နာရီ</b> တိတိတွင် ထွက်ခွာပါမည်။<br>အချိန်မီ ကြွရောက်ပေးပါရန်။", weekday:"ကြာသပတေး", month:"ဒီဇင်ဘာ",
+    countdown:"ကျန်ရှိသောအချိန်", calMonth:"ဒီဇင်ဘာ ၂၀၂၆", addCal:"ပြက္ခဒိန်တွင် မှတ်ထားရန်",
+    venueTitle:"ကျင်းပမည့်နေရာ", venueName:"Mahapatra Cruise", directions:"လမ်းညွှန်ကြည့်ရန်", openMaps:"Google Maps တွင် ဖွင့်ရန်", tapMap:"မြေပုံဖွင့်ရန် နှိပ်ပါ",
+    thanks:"",
+    cdFmt:(d,h,m,s)=>`${d} ရက် ${h} နာရီ ${m} မိနစ် ${s} စက္ကန့်`, cdDone:"ယနေ့ မင်္ဂလာနေ့ ဖြစ်ပါသည်",
+    weekdays:["Mo","Tu","We","Th","Fr","Sa","Su"]
+  }
+};
+/* ===================================================== */
 
-  const TEXT = {
-    en: {
-      eyebrow:"We're getting married",
-      groom:"Nile", amp:"&", bride:"Haymarnn Cho Oo",
-      dateLong:"Thursday, 24 December 2026",
-      invite:"Together with our families, we joyfully invite you to celebrate our wedding",
-      scroll:"Scroll ↓",
-      countTitle:"Counting down", days:"Days", hours:"Hours", mins:"Minutes", secs:"Seconds",
-      done:"Today is the day!",
-      detailsTitle:"Wedding Details", dateLabel:"Date", timeLabel:"Time", venueLabel:"Venue",
-      time:"To be confirmed", venue:"To be confirmed", mapBtn:"View on Map",
-      photoTitle:"Our Moments", photoSoon:"Photo coming soon",
-      rsvpTitle:"RSVP", rsvpText:"Please let us know if you can join us. RSVP form coming soon.", rsvpBtn:"RSVP",
-      thanks:"We can't wait to celebrate with you"
-    },
-    mm: {
-      eyebrow:"မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ",
-      groom:"နိုင်း", amp:"နှင့်", bride:"ဟေမာန်ချိုဦး",
-      dateLong:"၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၄ ရက်၊ ကြာသပတေးနေ့",
-      invite:"မင်္ဂလာဆောင်ပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်",
-      scroll:"",
-      countTitle:"ကျန်ရှိသောအချိန်", days:"ရက်", hours:"နာရီ", mins:"မိနစ်", secs:"စက္ကန့်",
-      done:"ယနေ့ မင်္ဂလာနေ့ ဖြစ်ပါသည်",
-      detailsTitle:"မင်္ဂလာပွဲ အသေးစိတ်", dateLabel:"ရက်စွဲ", timeLabel:"အချိန်", venueLabel:"နေရာ",
-      time:"အတည်ပြုရန်", venue:"အတည်ပြုရန်", mapBtn:"မြေပုံတွင် ကြည့်ရန်",
-      photoTitle:"ကျွန်ုပ်တို့၏ အမှတ်တရများ", photoSoon:"ဓာတ်ပုံ မကြာမီ တင်ပါမည်",
-      rsvpTitle:"တက်ရောက်မှု အကြောင်းကြားရန်", rsvpText:"တက်ရောက်နိုင်ခြင်း ရှိ/မရှိ အကြောင်းကြားပေးပါ။ ဖောင် မကြာမီ ထည့်ပါမည်။", rsvpBtn:"အကြောင်းကြားရန်",
-      thanks:"ကြွရောက်ချီးမြှင့်ပေးပါရန် မျှော်လင့်ပါသည်"
-    }
-  };
-  /* ===================== */
+const $ = id => document.getElementById(id);
+let lang = "en";
+try { lang = localStorage.getItem("lang") || "en"; } catch(e){}
+const MMD = "၀၁၂၃၄၅၆၇၈၉";
+const num = n => lang === "mm" ? String(n).replace(/\d/g, d => MMD[d]) : String(n);
 
-  const MM_DIGITS = "၀၁၂၃၄၅၆၇၈၉";
-  let lang = "en";
-  try { lang = localStorage.getItem("lang") || "en"; } catch(e) {}
+/* ---------- Language ---------- */
+function setLang(l){
+  lang = TEXT[l] ? l : "en";
+  document.documentElement.lang = lang === "mm" ? "my" : "en";
+  document.body.classList.toggle("mm", lang === "mm");
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const v = TEXT[lang][el.dataset.t];
+    if (typeof v === "string") el.innerHTML = v;
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  $("bigDay").textContent = num(24); $("year").textContent = num(2026);
+  try { localStorage.setItem("lang", lang); } catch(e){}
+  buildCalendar(); tick(); updateDots();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
-  function toMM(n){ return String(n).replace(/\d/g, d => MM_DIGITS[d]); }
-  function num(n){ return lang === "mm" ? toMM(n) : n; }
-
-  function setLang(l){
-    lang = TEXT[l] ? l : "en";
-    document.documentElement.lang = lang === "mm" ? "my" : "en";
-    document.body.classList.toggle("mm", lang === "mm");
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const v = TEXT[lang][el.dataset.i18n];
-      if (v !== undefined) el.textContent = v;
+/* ---------- Music ---------- */
+const mBtn = $("musicBtn");
+let ytPlayer = null, ytReady = false, wantPlay = false, playing = false;
+function setPlaying(v){ playing = v; mBtn.classList.toggle("playing", v); }
+let audio = null;
+function startYouTube(){
+  audio = null;
+  if (!MUSIC.youtube || window.onYouTubeIframeAPIReady) return;
+  window.onYouTubeIframeAPIReady = () => {
+    ytPlayer = new YT.Player("yt", {
+      width:2, height:2, videoId:MUSIC.youtube,
+      playerVars:{ start:MUSIC.start, autoplay:0, controls:0, disablekb:1, playsinline:1, rel:0, fs:0, iv_load_policy:3 },
+      events:{
+        onReady: () => { ytReady = true; ytPlayer.setVolume(70); if (wantPlay) ytPlayer.playVideo(); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) setPlaying(true);
+          else if (e.data === YT.PlayerState.PAUSED) setPlaying(false);
+          else if (e.data === YT.PlayerState.ENDED){ ytPlayer.seekTo(MUSIC.start, true); ytPlayer.playVideo(); }
+        },
+        onError: () => mBtn.classList.remove("show")
+      }
     });
-    document.querySelectorAll(".lang button").forEach(b =>
-      b.setAttribute("aria-pressed", b.dataset.lang === lang));
-    try { localStorage.setItem("lang", lang); } catch(e) {}
-    tick();
+  };
+  const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+}
+if (MUSIC.mp3){
+  audio = new Audio(); audio.loop = true; audio.preload = "auto";
+  audio.addEventListener("loadedmetadata", () => { if (MUSIC.mp3Start) audio.currentTime = MUSIC.mp3Start; }, {once:true});
+  audio.addEventListener("play",  () => setPlaying(true));
+  audio.addEventListener("pause", () => setPlaying(false));
+  audio.addEventListener("error", startYouTube, {once:true});   // no MP3 uploaded: fall back to YouTube
+  audio.src = MUSIC.mp3;
+} else startYouTube();
+function playMusic(){
+  if (audio){ audio.volume = .7; audio.play().catch(() => {}); return; }
+  wantPlay = true; if (ytReady) ytPlayer.playVideo();
+}
+function pauseMusic(){ wantPlay = false; if (audio) audio.pause(); else if (ytReady) ytPlayer.pauseVideo(); }
+mBtn.addEventListener("click", () => playing ? pauseMusic() : playMusic());
+document.addEventListener("visibilitychange", () => { if (document.hidden && playing) pauseMusic(); });
+
+/* ---------- Cover open ---------- */
+(function(){
+  const cover = $("cover");
+  cover.classList.add("style-" + COVER_STYLE);
+  let opened = false;
+  function openInvite(){
+    if (opened) return; opened = true;
+    playMusic(); mBtn.classList.add("show");
+    cover.classList.add("opening");
+    const env = COVER_STYLE === "envelope";
+    if (env) setTimeout(() => cover.classList.add("rise"), 300);
+    setTimeout(() => { cover.classList.add("gone"); document.body.classList.remove("locked"); window.scrollTo(0,0); }, env ? 2300 : 700);
+    setTimeout(() => cover.remove(), env ? 4000 : 2400);
   }
-  document.querySelectorAll(".lang button").forEach(b =>
-    b.addEventListener("click", () => setLang(b.dataset.lang)));
+  cover.querySelectorAll("[data-open]").forEach(el => {
+    el.addEventListener("click", openInvite);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openInvite(); } });
+  });
+})();
 
-  const target = new Date(WEDDING_DATE).getTime();
-  function tick(){
-    const diff = target - Date.now();
-    const box = document.getElementById("count");
-    if (diff <= 0){
-      box.innerHTML = '<p class="count-done" style="grid-column:1/-1">' + TEXT[lang].done + '</p>';
-      return;
-    }
-    document.getElementById("d").textContent = num(Math.floor(diff / 864e5));
-    document.getElementById("h").textContent = num(Math.floor(diff / 36e5) % 24);
-    document.getElementById("m").textContent = num(Math.floor(diff / 6e4) % 60);
-    document.getElementById("s").textContent = num(Math.floor(diff / 1e3) % 60);
+/* ---------- Gallery carousel ---------- */
+const stage = $("stage");
+let cur = 0;
+const slides = PHOTOS.map((src, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "slide"; b.setAttribute("aria-label", "Photo " + (i+1));
+  b.innerHTML = `<img src="${src}" alt="Pre-wedding photo ${i+1}" loading="${i < 3 ? "eager" : "lazy"}" draggable="false">`;
+  b.addEventListener("click", () => { if (dragMoved) return; i === cur ? openLb(i) : go(i); });
+  $("ring").appendChild(b);
+  return b;
+});
+function layout(extra = 0){
+  const n = slides.length;
+  slides.forEach((s, i) => {
+    let o = i - cur;
+    if (o > n/2) o -= n; if (o < -n/2) o += n;   // wrap around
+    const x = o + extra;
+    const ax = Math.abs(x);
+    // coverflow: each step out turns the photo 50° more, so the 2nd photo out has turned past side-on
+    const cw = slides[0].offsetWidth || 230;
+    s.style.transform = `translateX(${x * cw * .6}px) translateZ(${-ax * 130}px) rotateY(${-x * 50}deg)`;
+    s.style.zIndex = 20 - Math.round(ax * 4);
+    s.style.opacity = ax > 2.6 ? 0 : 1;
+    s.style.filter = ax > .5 ? `brightness(${1 - Math.min(ax, 2) * .07})` : "none";
+    s.style.pointerEvents = ax > 2.2 ? "none" : "auto";
+  });
+}
+function updateDots(){ $("counter").textContent = num(cur + 1) + " / " + num(slides.length); }
+function go(i){ cur = (i + slides.length) % slides.length; layout(); updateDots(); }
+$("prev").onclick = () => go(cur - 1);
+$("next").onclick = () => go(cur + 1);
+window.addEventListener("resize", () => layout());
+
+let startX = 0, dragging = false, dragMoved = false, w = 1;
+stage.addEventListener("pointerdown", e => {
+  if (e.target.closest(".nav")) return;
+  dragging = true; dragMoved = false; startX = e.clientX; w = slides[0].offsetWidth || 300;
+});
+window.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 6){ dragMoved = true; stage.classList.add("dragging"); layout(-dx / (w * .6)); }
+});
+window.addEventListener("pointerup", e => {
+  if (!dragging) return; dragging = false; stage.classList.remove("dragging");
+  const dx = e.clientX - startX;
+  if (dragMoved){ const steps = Math.round(-dx / (w * .6)) || (Math.abs(dx) > 40 ? (dx < 0 ? 1 : -1) : 0); go(cur + steps); }
+  setTimeout(() => dragMoved = false, 0);
+});
+window.addEventListener("pointercancel", () => { dragging = false; stage.classList.remove("dragging"); layout(); });
+layout();
+
+/* ---------- Lightbox ---------- */
+const lb = $("lb"); let li = 0;
+function showLb(i){ li = (i + PHOTOS.length) % PHOTOS.length; $("lbImg").src = PHOTOS[li]; $("lbC").textContent = num(li+1) + " / " + num(PHOTOS.length); }
+function openLb(i){ showLb(i); lb.classList.add("on"); document.body.classList.add("locked"); }
+function closeLb(){ lb.classList.remove("on"); document.body.classList.remove("locked"); go(li); }
+$("lbX").onclick = closeLb;
+$("lbP").onclick = e => { e.stopPropagation(); showLb(li - 1); };
+$("lbN").onclick = e => { e.stopPropagation(); showLb(li + 1); };
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+let tsx = 0;
+lb.addEventListener("touchstart", e => tsx = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tsx; if (Math.abs(dx) > 50) showLb(li + (dx < 0 ? 1 : -1)); });
+document.addEventListener("keydown", e => {
+  if (lb.classList.contains("on")){
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") showLb(li - 1);
+    if (e.key === "ArrowRight") showLb(li + 1);
   }
-  setInterval(tick, 1000);
+});
 
-  const mapBtn = document.getElementById("mapBtn");
-  if (MAP_LINK) mapBtn.href = MAP_LINK; else mapBtn.style.display = "none";
+/* ---------- Countdown ---------- */
+const target = new Date(EVENT_START).getTime();
+function tick(){
+  const diff = target - Date.now();
+  if (diff <= 0){ $("cd").textContent = TEXT[lang].cdDone; return; }
+  const d = Math.floor(diff/864e5), h = Math.floor(diff/36e5)%24, m = Math.floor(diff/6e4)%60, s = Math.floor(diff/1e3)%60;
+  $("cd").textContent = TEXT[lang].cdFmt(num(d), num(h), num(m), num(s));
+}
+setInterval(tick, 1000);
 
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-  }), {threshold:.15});
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+/* ---------- Calendar (December 2026, Monday first) ---------- */
+function buildCalendar(){
+  const g = $("grid"); g.innerHTML = "";
+  TEXT[lang].weekdays.forEach(w => { const c = document.createElement("div"); c.className = "wd"; c.textContent = w; g.appendChild(c); });
+  const first = (new Date(2026, 11, 1).getDay() + 6) % 7;   // Monday = 0
+  for (let i = 0; i < first; i++) g.appendChild(document.createElement("div"));
+  for (let d = 1; d <= 31; d++){
+    const c = document.createElement("div"); c.className = "d";
+    if (d === 24){
+      c.classList.add("heart");
+      c.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.2 4.5 6 4.5c2.3 0 3.7 1.3 4.5 2.6h3C14.3 5.8 15.7 4.5 18 4.5c3.8 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg><span>' + num(d) + '</span>';
+    } else c.textContent = num(d);
+    g.appendChild(c);
+  }
+}
 
-  setLang(lang);
+/* ---------- Add to calendar ---------- */
+$("addCal").addEventListener("click", () => {
+  const fmt = s => new Date(s).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const title = "Wedding Reception of Nile & Haymann Cho Oo";
+  if (/android/i.test(navigator.userAgent)){
+    const u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
+      "&dates=" + fmt(EVENT_START) + "/" + fmt(EVENT_END) + "&location=" + encodeURIComponent(VENUE_QUERY);
+    window.open(u, "_blank"); return;
+  }
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//NileHaymann//Wedding//EN","BEGIN:VEVENT",
+    "UID:nile-haymarnn-20261224@hatloe.github.io","DTSTAMP:" + fmt(new Date().toISOString()),
+    "DTSTART:" + fmt(EVENT_START),"DTEND:" + fmt(EVENT_END),"SUMMARY:" + title,
+    "LOCATION:" + VENUE_QUERY.replace(/,/g, "\\,"),"GEO:" + VENUE_GPS.replace(",", ";"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+  a.download = "Nile-Haymann-Wedding.ics"; document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* ---------- Map ---------- */
+$("mapCard").href = MAPS_LINK;
+if (!/claude/i.test(location.hostname)){
+  const f = document.createElement("iframe");
+  f.title = "Map to Mahapatra Cruise"; f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+  f.src = "https://maps.google.com/maps?q=" + encodeURIComponent("Mahapatra Cruise, " + VENUE_QUERY.replace(/^Mahapatra Cruise, /, "")) + "&ll=" + VENUE_GPS + "&z=16&output=embed";
+  $("mapCard").replaceWith(f);
+}
+$("dirLink").href = "https://www.google.com/maps/dir/?api=1&destination=" + VENUE_GPS;
+$("gpsLink").href = MAPS_LINK;
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+setLang(lang);
 </script>
 </body>
 </html>
