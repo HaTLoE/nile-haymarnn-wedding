@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Noto+Serif+Myanmar:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Last Christmas (personal use): put the font file in assets/fonts/
+  /* Last Christmas (personal use): put the font file next to index.html,
      named LastChristmas.otf or LastChristmas.ttf. Until then, Great Vibes is used. */
   @font-face{
     font-family:'Last Christmas';
-    src:url('assets/fonts/LastChristmas.woff2') format('woff2'),
-        url('assets/fonts/LastChristmas.otf') format('opentype'),
-        url('assets/fonts/LastChristmas.ttf') format('truetype');
+    src:url('LastChristmas.woff2') format('woff2'),
+        url('LastChristmas.otf') format('opentype'),
+        url('LastChristmas.ttf') format('truetype');
     font-display:swap;
   }
   :root{
@@ -40,7 +40,7 @@
   button{font:inherit;color:inherit}
 
   /* Silk background, fixed behind everything */
-  .silk{position:fixed;inset:0;z-index:-2;background:#fbfbfa url('assets/silk.jpg') center/cover no-repeat}
+  .silk{position:fixed;inset:0;z-index:-2;background:#fbfbfa url('silk.jpg') center/cover no-repeat}
   .silk::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35)}
 
   /* Myanmar mode */
@@ -67,7 +67,7 @@
     transition:opacity 1s ease .5s,visibility 0s linear 1.5s;overflow:hidden}
   #cover.gone{opacity:0;visibility:hidden}
 
-  .card{position:relative;width:min(380px,100%);background:#fff url('assets/silk.jpg') center/cover;border-radius:10px;
+  .card{position:relative;width:min(380px,100%);background:#fff url('silk.jpg') center/cover;border-radius:10px;
     padding:56px 28px 44px;text-align:center;
     transition:transform 1.1s cubic-bezier(.6,0,.3,1),opacity .9s ease}
   #cover.style-card.opening .card{transform:translateY(-14vh) scale(.92);opacity:0}
@@ -85,7 +85,7 @@
     transform:rotate(6deg);transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
   .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
   .env-front{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:3;border-radius:6px;overflow:hidden;
-    background:#f7fafc url('assets/silk.jpg') center/cover;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+    background:#f7fafc url('silk.jpg') center/cover;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
   .env-front svg{position:absolute;inset:0;width:100%;height:100%}
   .env-ribbon{position:absolute;left:-6%;top:18%;width:56%;z-index:4;transform:rotate(-28deg);pointer-events:none}
   .wax{position:absolute;left:50%;top:calc(38% + 62% * .52);width:84px;height:auto;margin:-42px 0 0 -42px;z-index:5;transition:opacity .4s,transform .4s;pointer-events:none}
@@ -244,16 +244,16 @@
 <!-- ===== Cover ===== -->
 <div id="cover">
   <div class="card">
-    <img class="corner tl" src="assets/border.png" alt="">
-    <img class="corner tr" src="assets/border.png" alt="">
-    <img class="corner bl" src="assets/border.png" alt="">
-    <img class="corner br" src="assets/border.png" alt="">
+    <img class="corner tl" src="border.png" alt="">
+    <img class="corner tr" src="border.png" alt="">
+    <img class="corner bl" src="border.png" alt="">
+    <img class="corner br" src="border.png" alt="">
     <div class="c-names t-names">
       <span data-t="groom">Nile</span>
       <span class="c-amp" data-t="amp">&amp;</span>
       <span data-t="brideShort">Haymann</span>
     </div>
-    <img class="ribbon" src="assets/ribbon.png" alt="">
+    <img class="ribbon" src="ribbon.png" alt="">
     <div class="c-date t-head" data-t="coverDate">December 24, 2026</div>
     <div class="c-invite t-body" data-t="cordially">Cordially Invites</div>
     <button type="button" class="open-btn" data-open data-t="open">Open</button>
@@ -265,14 +265,14 @@
     <div class="env" data-open role="button" tabindex="0" aria-label="Open invitation">
       <div class="env-flap"></div>
       <div class="env-back"></div>
-      <div class="photo"><img src="photos/04.jpg" alt=""></div>
+      <div class="photo"><img src="04.jpg" alt=""></div>
       <div class="env-front">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 100 L50 52 L100 100" fill="rgba(179,210,227,.18)" stroke="rgba(143,183,207,.55)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
           <path d="M0 0 L50 52 L100 0" fill="none" stroke="rgba(143,183,207,.55)" stroke-width=".5" vector-effect="non-scaling-stroke"/>
         </svg>
       </div>
-      <img class="wax" src="assets/seal.png" alt="">
+      <img class="wax" src="seal.png" alt="">
     </div>
     <div class="c-date t-head" data-t="coverDate">December 24, 2026</div>
     <div class="c-invite t-body" data-t="cordially">Cordially Invites</div>
@@ -284,10 +284,10 @@
   <!-- ===== Hero ===== -->
   <section class="hero" id="home">
     <div class="frame-corners" aria-hidden="true">
-      <img class="corner tl" src="assets/border.png" alt="">
-      <img class="corner tr" src="assets/border.png" alt="">
-      <img class="corner bl" src="assets/border.png" alt="">
-      <img class="corner br" src="assets/border.png" alt="">
+      <img class="corner tl" src="border.png" alt="">
+      <img class="corner tr" src="border.png" alt="">
+      <img class="corner bl" src="border.png" alt="">
+      <img class="corner br" src="border.png" alt="">
     </div>
     <div class="wrap reveal">
       <div class="kicker t-head" data-t="kicker">WEDDING</div>
@@ -297,7 +297,7 @@
         <span class="amp" data-t="amp">&amp;</span>
         <span data-t="bride">Haymann<br>Cho Oo</span>
       </h1>
-      <img class="ribbon-div" src="assets/ribbon.png" alt="">
+      <img class="ribbon-div" src="ribbon.png" alt="">
       <div class="h-date t-head" data-t="heroDate">24 · 12 · 2026</div>
     </div>
   </section>
@@ -318,7 +318,7 @@
   <!-- ===== Details ===== -->
   <section id="details">
     <div class="wrap">
-      <img class="ribbon-div reveal" src="assets/ribbon.png" alt="" style="margin-bottom:34px">
+      <img class="ribbon-div reveal" src="ribbon.png" alt="" style="margin-bottom:34px">
       <h2 class="title t-head reveal" data-t="detailsTitle">Wedding Details</h2>
       <div class="sub t-head reveal" data-t="takePlace">The reception will take place at:</div>
       <div class="arrive t-body reveal" data-t="arriveLabel">Guest boarding</div>
@@ -335,10 +335,10 @@
       <div class="cd reveal" id="cd"></div>
 
       <div class="cal reveal">
-        <img class="corner tl" src="assets/border.png" alt="">
-        <img class="corner tr" src="assets/border.png" alt="">
-        <img class="corner bl" src="assets/border.png" alt="">
-        <img class="corner br" src="assets/border.png" alt="">
+        <img class="corner tl" src="border.png" alt="">
+        <img class="corner tr" src="border.png" alt="">
+        <img class="corner bl" src="border.png" alt="">
+        <img class="corner br" src="border.png" alt="">
         <h3 data-t="calMonth">December 2026</h3>
         <div class="grid" id="grid"></div>
       </div>
@@ -349,7 +349,7 @@
   <!-- ===== Venue ===== -->
   <section id="venue">
     <div class="wrap">
-      <img class="ribbon-div reveal" src="assets/ribbon.png" alt="" style="margin-bottom:34px">
+      <img class="ribbon-div reveal" src="ribbon.png" alt="" style="margin-bottom:34px">
       <h2 class="title t-head reveal" data-t="venueTitle">Wedding Venue</h2>
       <div class="venue-name reveal" data-t="venueName">Mahapatra Cruise</div>
       <div class="map reveal">
@@ -369,7 +369,7 @@
   </section>
 
   <footer>
-    <img class="ribbon-div reveal" src="assets/ribbon.png" alt="">
+    <img class="ribbon-div reveal" src="ribbon.png" alt="">
     <p class="thanks reveal" data-t="thanks">Your presence would be the greatest gift we could receive!</p>
     <div class="mini reveal">N &amp; H</div>
   </footer>
@@ -396,8 +396,8 @@ const VENUE_QUERY = "Mahapatra Cruise, Charoen Nakhon Rd, Khlong San, Bangkok 10
 const VENUE_GPS   = "13.7109328,100.4984557";                         // Mahapatra Cruise
 const MAPS_LINK   = "https://maps.app.goo.gl/MsKBdBnu6NXJMxH48";
 const COVER_STYLE = "envelope";                                          // "card" or "envelope"
-const MUSIC = { mp3:"assets/music/song.mp3", mp3Start:0, youtube:"4Wxi4sVCeo0", start:87 };   // uses the MP3 if it is uploaded, otherwise YouTube from 1:27
-const PHOTOS = ["photos/01.jpg","photos/02.jpg","photos/03.jpg","photos/04.jpg","photos/05.jpg","photos/06.jpg","photos/07.jpg"];
+const MUSIC = { mp3:"song.mp3", mp3Start:0, youtube:"4Wxi4sVCeo0", start:87 };   // uses the MP3 if it is uploaded, otherwise YouTube from 1:27
+const PHOTOS = ["01.jpg","02.jpg","03.jpg","04.jpg","05.jpg","06.jpg","07.jpg"];
 
 const TEXT = {
   en:{
