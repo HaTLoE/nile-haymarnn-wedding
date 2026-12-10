@@ -146,13 +146,13 @@
   .title{font-family:var(--names);font-weight:400;font-size:21px;color:var(--accent);line-height:1.3}
   body.mm .title{font-size:26px;color:var(--accent)}
   .sub{font-family:var(--body);font-weight:300;font-size:13px;letter-spacing:.03em;text-transform:uppercase;margin-top:22px}
-  .ribbon-div{width:min(300px,78%);margin:0 auto}
+  .ribbon-div{height:21px;width:auto;margin:0 auto}
   .muted{color:var(--ink-soft)}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
   .reveal.in{opacity:1;transform:none}
 
   /* ---------- Hero ---------- */
-  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(110px,calc(50svh - 230px))}
   .hero .frame-corners{position:absolute;inset:18px;pointer-events:none}
   .corner{position:absolute;width:82px}
   .tl{top:0;left:0}
@@ -160,7 +160,7 @@
   .bl{bottom:0;left:0;transform:scaleY(-1)}
   .br{bottom:0;right:0;transform:scale(-1,-1)}
   .hero .kicker{font-family:var(--names);font-size:34px;line-height:1.05;color:var(--accent)}
-  body.mm .hero .kicker{font-size:26px;line-height:1.8;color:var(--accent)}
+  body.mm .hero .kicker{font-size:21px;line-height:1.8;color:var(--accent)}
   .hero .announce{font-size:13px;letter-spacing:.02em;text-transform:uppercase;margin-top:44px;color:var(--ink)}
   .hero .names{font-weight:400;font-family:var(--head);font-size:34px;line-height:1.1;margin-top:40px;color:var(--accent)}
   .hero .nm{display:block}
@@ -168,7 +168,7 @@
   .hero .amp{display:block;font-family:var(--head);font-size:.8em;margin:18px 0}
   body.mm .hero .names{color:var(--accent)}
   body.mm .hero .nm em{font-size:.38em;margin-top:6px}
-  body.mm .hero .names{font-size:clamp(38px,11vw,62px)}
+  body.mm .hero .names{font-size:34px}
   body.mm .hero .amp{font-size:.55em;margin:16px 0}
   .hero .ribbon-div{margin-top:40px}
   .hero .h-date{font-family:var(--head);font-size:19px;letter-spacing:.12em;margin-top:18px}
