@@ -12,6 +12,12 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Noto+Serif+Myanmar:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Last Christmas Regular by Mans Greback (personal-use licence), shipped as LastChristmas.woff2 next to this file */
+  /* May and May Text by Thihan Cho Oo (SIL Open Font License, see May-OFL.txt): Myanmar text */
+  @font-face{font-family:'May';src:url('May-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'May';src:url('May-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+  @font-face{font-family:'May';src:url('May-SemiBold.woff2') format('woff2');font-weight:600 700;font-display:swap}
+  @font-face{font-family:'May Text';src:url('MayText-Light.woff2') format('woff2');font-weight:300;font-display:swap}
+  @font-face{font-family:'May Text';src:url('MayText-Regular.woff2') format('woff2');font-weight:400 700;font-display:swap}
   @font-face{
     font-family:'Last Christmas';
     src:url('LastChristmas.woff2') format('woff2'),
@@ -30,7 +36,8 @@
     --names:'Last Christmas','Great Vibes',cursive;
     --head:'DM Serif Display',Georgia,serif;
     --body:'Poppins',system-ui,sans-serif;
-    --mm:'Noto Serif Myanmar',serif;
+    --mm:'May','Noto Serif Myanmar',serif;
+    --mmtext:'May Text','May','Noto Serif Myanmar',serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -45,6 +52,8 @@
 
   /* Myanmar mode */
   body.mm .t-head, body.mm .t-body, body.mm .t-names{font-family:var(--mm)!important;letter-spacing:0!important;text-transform:none!important}
+  body.mm .t-body{font-family:var(--mmtext)!important}
+  body.mm .mmdate .big, body.mm .mmdate .year, body.mm #grid .d, body.mm #counter, body.mm .lb .cnt{font-family:var(--mm)}
   body.mm .t-names{font-weight:500;line-height:1.8}
   body.mm{line-height:1.9}
   body.mm .t-head{line-height:1.75}
@@ -172,7 +181,7 @@
   .depart{display:inline-block;margin-top:16px;padding:10px 20px;border:1.5px solid var(--blue-deep);border-radius:12px;background:rgba(255,255,255,.6);font-size:14.5px;line-height:1.6}
   .depart b{font-weight:600}
   body.mm .arrive{font-size:14px}
-  body.mm .depart{font-family:var(--mm);font-size:13px;line-height:1.9;padding:10px 14px}
+  body.mm .depart{font-family:var(--mmtext);font-size:13px;line-height:1.9;padding:10px 14px}
   .dateRow{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
   .dateRow .side{font-family:var(--head);font-size:17px;letter-spacing:.06em;text-transform:uppercase;min-width:96px}
   .dateRow .side:first-child{text-align:right}.dateRow .side:last-child{text-align:left}
