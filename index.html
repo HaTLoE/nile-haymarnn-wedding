@@ -11,8 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Great+Vibes&family=Noto+Serif+Myanmar:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Last Christmas (personal use): put the font file next to index.html,
-     named LastChristmas.otf or LastChristmas.ttf. Until then, Great Vibes is used. */
+  /* Last Christmas Regular by Mans Greback (personal-use licence), shipped as LastChristmas.woff2 next to this file */
   @font-face{
     font-family:'Last Christmas';
     src:url('LastChristmas.woff2') format('woff2'),
@@ -24,6 +23,7 @@
     --blue:#b3d2e3;
     --blue-deep:#8fb7cf;
     --blue-pale:#e8f2f8;
+    --accent:#84bcd4;   /* the blue used for titles and names in the Figma */
     --ink:#414042;
     --ink-soft:#6e6d70;
     --line:rgba(65,64,66,.22);
@@ -76,7 +76,7 @@
   #cover.style-card .envwrap, #cover.style-envelope .card{display:none}
   /* envelope option: open envelope with a photo, light-blue wax seal */
   .envwrap{text-align:center;width:min(360px,100%)}
-  .e-names{font-family:var(--names);font-size:42px;line-height:1.1;margin-bottom:6px}
+  .e-names{font-family:var(--head);font-size:38px;line-height:1.1;margin-bottom:10px;color:#1a1a1a}
   .env{--w:min(330px,84vw);position:relative;width:var(--w);height:calc(var(--w) * 1.18);margin:0 auto 22px;cursor:pointer}
   .env-back{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:6px;background:#9fc3d8}
   .env-flap{position:absolute;left:0;right:0;bottom:62%;height:24%;background:#a9cadd;clip-path:polygon(0 100%,50% 0,100% 100%);margin-bottom:-1px}
@@ -96,7 +96,7 @@
   .card .seal{width:68px;height:68px;border-radius:50%;margin:0 auto 20px;background:var(--ink);display:flex;align-items:center;justify-content:center;
     box-shadow:0 10px 22px -6px rgba(65,64,66,.55)}
   .card .seal svg{width:28px;height:28px;fill:#fff}
-  .card .c-names{font-family:var(--names);font-size:44px;line-height:1.15}
+  .card .c-names{font-family:var(--head);font-size:40px;line-height:1.15;color:#1a1a1a}
   .card .c-amp{font-family:var(--names);font-size:26px;color:var(--ink-soft);display:block;margin:2px 0}
   .card .ribbon{width:200px;margin:16px auto 12px;opacity:.95}
   .card .c-date{font-family:var(--head);font-size:21px}
@@ -110,8 +110,9 @@
   main{position:relative}
   section{padding:80px 16px;text-align:center;position:relative}
   .wrap{max-width:560px;margin:0 auto}
-  .title{font-family:var(--head);font-size:30px;letter-spacing:.16em;text-transform:uppercase;line-height:1.25}
-  .sub{font-family:var(--head);font-size:16px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+  .title{font-family:var(--names);font-weight:400;font-size:clamp(34px,9.2vw,56px);color:var(--accent);line-height:1.15}
+  body.mm .title{font-size:26px;color:var(--accent)}
+  .sub{font-family:var(--body);font-weight:300;font-size:15px;letter-spacing:.03em;text-transform:uppercase;margin-top:22px}
   .ribbon-div{width:min(300px,78%);margin:0 auto}
   .muted{color:var(--ink-soft)}
   .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
@@ -125,12 +126,17 @@
   .tr{top:0;right:0;transform:scaleX(-1)}
   .bl{bottom:0;left:0;transform:scaleY(-1)}
   .br{bottom:0;right:0;transform:scale(-1,-1)}
-  .hero .kicker{font-family:var(--head);font-size:26px;letter-spacing:.24em}
-  .hero .announce{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin-top:22px;color:var(--ink)}
-  .hero .names{font-weight:400;font-family:var(--names);font-size:clamp(58px,17vw,96px);line-height:1.05;margin-top:34px}
-  .hero .amp{display:block;font-family:var(--names);font-size:.45em;color:var(--ink-soft);margin:14px 0}
+  .hero .kicker{font-family:var(--names);font-size:clamp(64px,19vw,96px);line-height:.95;color:var(--accent)}
+  body.mm .hero .kicker{font-size:26px;line-height:1.8;color:var(--accent)}
+  .hero .announce{font-size:15px;letter-spacing:.02em;text-transform:uppercase;margin-top:44px;color:var(--ink)}
+  .hero .names{font-weight:400;font-family:var(--head);font-size:clamp(54px,16vw,84px);line-height:1;margin-top:40px;color:var(--accent)}
+  .hero .nm{display:block}
+  .hero .nm em{display:block;font-family:var(--names);font-style:normal;font-size:.42em;line-height:1;margin-top:-.08em}
+  .hero .amp{display:block;font-family:var(--head);font-size:.8em;margin:30px 0}
+  body.mm .hero .names{color:var(--accent)}
+  body.mm .hero .nm em{font-size:.38em;margin-top:6px}
   body.mm .hero .names{font-size:clamp(38px,11vw,62px)}
-  body.mm .hero .amp{font-size:.55em}
+  body.mm .hero .amp{font-size:.55em;margin:16px 0}
   .hero .ribbon-div{margin-top:40px}
   .hero .h-date{font-family:var(--head);font-size:19px;letter-spacing:.12em;margin-top:18px}
 
@@ -162,7 +168,7 @@
 
   /* ---------- Details ---------- */
   .arrive{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:26px}
-  .time{font-family:var(--head);font-size:44px;line-height:1.2}
+  .time{font-family:var(--head);font-size:46px;line-height:1.2;margin-top:10px;color:#2b2a2c}
   .depart{display:inline-block;margin-top:16px;padding:10px 20px;border:1.5px solid var(--blue-deep);border-radius:12px;background:rgba(255,255,255,.6);font-size:14.5px;line-height:1.6}
   .depart b{font-weight:600}
   body.mm .arrive{font-size:14px}
@@ -171,9 +177,20 @@
   .dateRow .side{font-family:var(--head);font-size:17px;letter-spacing:.06em;text-transform:uppercase;min-width:96px}
   .dateRow .side:first-child{text-align:right}.dateRow .side:last-child{text-align:left}
   .dateRow .big{font-family:var(--head);font-size:52px;line-height:1;padding:0 18px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
-  .year{font-family:var(--head);font-size:30px;margin-top:22px}
-  .cd-title{font-family:var(--head);font-size:20px;letter-spacing:.2em;margin-top:40px}
-  .cd{font-family:var(--head);font-size:20px;margin-top:8px}
+  .mmdate{display:none;margin-top:30px}
+  .mmdate .year{font-family:var(--head);font-size:30px;margin-top:22px}
+  body.mm .mmdate{display:block}
+  body.mm .dstack{display:none}
+  .dstack{position:relative;margin-top:44px;color:var(--accent);font-family:var(--head);line-height:1}
+  .dstack .dm{font-size:40px;position:relative;z-index:1}
+  .dstack .dd{font-size:96px;line-height:.95;position:relative;z-index:1}
+  .dstack .dy{font-size:40px;position:relative;z-index:1}
+  .dstack .dw{font-family:var(--names);font-size:clamp(78px,22vw,112px);line-height:1;opacity:.45;margin-top:-.08em;position:relative;z-index:0}
+  body.mm .dstack .dm{font-size:26px;line-height:1.8}
+  body.mm .dstack .dw{font-size:34px;line-height:1.8;margin-top:0}
+  .cd-title{font-family:var(--names);font-size:44px;color:var(--accent);margin-top:46px;line-height:1.2}
+  body.mm .cd-title{font-size:22px;color:var(--accent)}
+  .cd{font-family:var(--head);font-style:italic;font-size:21px;margin-top:6px;color:#2b2a2c}
   body.mm .cd{font-family:var(--mm);font-size:17px}
   body.mm .time{font-size:32px}
   body.mm .dateRow .big{font-size:44px}
@@ -290,15 +307,14 @@
       <img class="corner br" src="border.png" alt="">
     </div>
     <div class="wrap reveal">
-      <div class="kicker t-head" data-t="kicker">WEDDING</div>
-      <div class="announce t-body" data-t="announce">We joyfully announce<br>our wedding</div>
+      <div class="kicker t-head" data-t="kicker">Save the<br>Date</div>
+      <div class="announce t-body" data-t="announce">Join us for the wedding dinner of</div>
       <h1 class="names t-names">
-        <span data-t="groom">Nile</span>
+        <span class="nm"><span data-t="groom">Nile</span><em class="t-body" data-t="groomLbl">Groom</em></span>
         <span class="amp" data-t="amp">&amp;</span>
-        <span data-t="bride">Haymann<br>Cho Oo</span>
+        <span class="nm"><span data-t="bride">Haymann<br>Cho Oo</span><em class="t-body" data-t="brideLbl">Bride</em></span>
       </h1>
       <img class="ribbon-div" src="ribbon.png" alt="">
-      <div class="h-date t-head" data-t="heroDate">24 · 12 · 2026</div>
     </div>
   </section>
 
@@ -319,19 +335,27 @@
   <section id="details">
     <div class="wrap">
       <img class="ribbon-div reveal" src="ribbon.png" alt="" style="margin-bottom:34px">
-      <h2 class="title t-head reveal" data-t="detailsTitle">Wedding Details</h2>
+      <h2 class="title t-head reveal" data-t="detailsTitle">Details of Our Big Day</h2>
       <div class="sub t-head reveal" data-t="takePlace">The reception will take place at:</div>
-      <div class="arrive t-body reveal" data-t="arriveLabel">Guest boarding</div>
       <div class="time t-head reveal" data-t="time">5:30 PM</div>
       <div class="depart t-body reveal" data-t="departNote">The cruise departs at <b>6:00 PM</b> sharp.<br>Please arrive on time.</div>
-      <div class="dateRow reveal">
-        <div class="side t-head" data-t="weekday">Thursday</div>
-        <div class="big" id="bigDay">24</div>
-        <div class="side t-head" data-t="month">December</div>
+      <div class="dstack reveal">
+        <div class="dm t-head" data-t="month">December</div>
+        <div class="dd" id="bigDay">24</div>
+        <div class="dy" id="year">2026</div>
+        <div class="dw t-head" data-t="weekday">Thursday</div>
       </div>
-      <div class="year reveal" id="year">2026</div>
+      <!-- Myanmar keeps the earlier layout: weekday | day | month, then year -->
+      <div class="mmdate reveal">
+        <div class="dateRow">
+          <div class="side t-head" data-t="weekday">Thursday</div>
+          <div class="big" id="bigDayMM">24</div>
+          <div class="side t-head" data-t="month">December</div>
+        </div>
+        <div class="year" id="yearMM">2026</div>
+      </div>
 
-      <div class="cd-title t-head reveal" data-t="countdown">COUNTDOWN</div>
+      <div class="cd-title t-head reveal" data-t="countdown">Countdown</div>
       <div class="cd reveal" id="cd"></div>
 
       <div class="cal reveal">
@@ -403,11 +427,11 @@ const TEXT = {
   en:{
     groom:"Nile", amp:"&", bride:"Haymann<br>Cho Oo", brideShort:"Haymann",
     coverDate:"December 24, 2026", cordially:"Cordially Invites", open:"Open",
-    kicker:"WEDDING", announce:"We joyfully announce<br>our wedding", heroDate:"24 · 12 · 2026",
+    kicker:"Save the<br>Date", announce:"Join us for the wedding dinner of", groomLbl:"Groom", brideLbl:"Bride",
     galleryTitle:"Photo Gallery",
-    detailsTitle:"Wedding Details", takePlace:"The reception will take place at:",
+    detailsTitle:"Details of Our Big Day", takePlace:"The reception will take place at :",
     arriveLabel:"Guest boarding", time:"5:30 PM", departNote:"The cruise departs at <b>6:00 PM</b> sharp.<br>Please arrive on time.", weekday:"Thursday", month:"December",
-    countdown:"COUNTDOWN", calMonth:"December 2026", addCal:"Add to Calendar",
+    countdown:"Countdown", calMonth:"December 2026", addCal:"Add to Calendar",
     venueTitle:"Wedding Venue", venueName:"Mahapatra Cruise", directions:"Get directions", openMaps:"Open in Google Maps", tapMap:"Tap to open the map",
     thanks:"Your presence would be the greatest gift we could receive!",
     cdFmt:(d,h,m,s)=>`${d} days ${h} hours ${m} min ${s} sec`, cdDone:"Today is the day!",
@@ -416,7 +440,7 @@ const TEXT = {
   mm:{
     groom:"နိုင်း", amp:"နှင့်", bride:"ဟေမာန်<br>ချိုဦး", brideShort:"ဟေမာန်ချိုဦး",
     coverDate:"၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၄ ရက်", cordially:"လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်", open:"ဖွင့်ရန်",
-    kicker:"မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ", announce:"မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်<br>လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်", heroDate:"၂၄ · ၁၂ · ၂၀၂၆",
+    kicker:"မင်္ဂလာဧည့်ခံပွဲ ဖိတ်ကြားလွှာ", announce:"မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန်<br>လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်", groomLbl:"သတို့သား", brideLbl:"သတို့သမီး",
     galleryTitle:"ဓာတ်ပုံများ",
     detailsTitle:"မင်္ဂလာပွဲ အသေးစိတ်", takePlace:"မင်္ဂလာဧည့်ခံပွဲ ကျင်းပမည့်အချိန်",
     arriveLabel:"ဧည့်သည်များ သင်္ဘောပေါ် တက်ရောက်ချိန်", time:"ညနေ ၅:၃၀ နာရီ", departNote:"သင်္ဘောသည် <b>ညနေ ၆:၀၀ နာရီ</b> တိတိတွင် ထွက်ခွာပါမည်။<br>အချိန်မီ ကြွရောက်ပေးပါရန်။", weekday:"ကြာသပတေး", month:"ဒီဇင်ဘာ",
@@ -446,6 +470,7 @@ function setLang(l){
   });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   $("bigDay").textContent = num(24); $("year").textContent = num(2026);
+  $("bigDayMM").textContent = num(24); $("yearMM").textContent = num(2026);
   try { localStorage.setItem("lang", lang); } catch(e){}
   buildCalendar(); tick(); updateDots();
 }
